@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nut - Tiệm Bún Nước Tương — Đồ ăn ngon mỗi ngày</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<symbol id="bowl" viewBox="0 0 24 24"><path d="M3 12h18c-1 5-4 8-9 8s-8-3-9-8ZM7 22h10M8 9c-3-3 3-4 0-7m5 7c-3-3 3-4 0-7m5 7c-3-3 3-4 0-7"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8Zm4 1V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C8 3 3 7 5 15c2 6 14 6 15-12ZM3 21 15 9"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></symbol>
+</svg>
+<div class="announcement"><span>✦</span> Liên hệ đặt món 0376 137 706 <span>✦</span></div>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="#"><span class="brand-icon"><svg><use href="#bowl"/></svg></span><span class="brand-name">Nut<span class="brand-dot">.</span><small>Tiệm Bún Nước Tương</small></span></a>
+<nav><a class="active" href="#home">Trang chủ</a><a href="#menu">Thực đơn</a><a href="#about">Về chúng tôi</a></nav>
+<div class="actions"><button class="icon-btn" id="searchToggle" aria-label="Tìm kiếm"><svg><use href="#search"/></svg></button><button class="cart-btn" id="cartOpen"><svg><use href="#bag"/></svg><span>Giỏ hàng</span><b id="cartCount">0</b></button></div>
+</div>
+</header>
+<main id="home" class="wrap">
+<section class="hero">
+<div class="hero-photo"></div>
+<div class="hero-content"><div class="eyebrow light"><i></i> NUT • TIỆM BÚN NƯỚC TƯƠNG</div>
+<h1>Bún nước tương<br>từ tiệm Nut.</h1>
+<p>Thưởng thức món bún nước tương tại tiệm Nut. Xem thực đơn và đặt món ngay tại đây.</p>
+<a class="primary" href="#menu">Khám phá thực đơn <span>↗</span></a>
+</div>
+<div class="photo-label"><span>✦</span> Tươi ngon mỗi ngày</div>
+</section>
+<section class="benefits" id="about">
+<div><span class="benefit-icon"><svg><use href="#leaf"/></svg></span><p><strong>Nguyên liệu tươi</strong><small>Chọn lọc mỗi ngày</small></p></div>
+<div><span class="benefit-icon"><svg><use href="#clock"/></svg></span><p><strong>Chế biến tận tâm</strong><small>Liên hệ trực tiếp với tiệm</small></p></div>
+<div><span class="benefit-icon"><svg><use href="#truck"/></svg></span><p><strong>Hỗ trợ đặt món</strong><small>Gọi để hỏi phí giao hàng</small></p></div>
+</section>
+<section class="menu" id="menu">
+<div class="section-heading"><div><div class="eyebrow"><i></i> THỰC ĐƠN</div><h2>Món ngon hôm nay<span>.</span></h2></div><p>Chọn món bạn yêu thích từ thực đơn Nut - Tiệm Bún Nước Tương.</p></div>
+<div class="filter-row"><div class="filters" id="filters"></div><input id="searchInput" type="search" placeholder="Tìm món ăn…" aria-label="Tìm món ăn" hidden></div>
+<div id="products" class="products"></div>
+</section>
+</main>
+<footer><div class="wrap contact"><strong>Nut - Tiệm Bún Nước Tương</strong><a href="tel:0376137706">Điện thoại: 0376 137 706</a><p>248/4B Quốc Lộ 1A, Trung Mỹ Tây, Hồ Chí Minh</p></div></footer>
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Giỏ hàng" aria-hidden="true">
+<div class="drawer-head"><h2>Giỏ hàng</h2><button class="icon-btn" id="cartClose" aria-label="Đóng">✕</button></div>
+<div id="cartItems"></div>
+<div class="cart-summary"><div><span>Tạm tính</span><strong id="subtotal">0đ</strong></div><div><span>Phí giao hàng</span><strong id="shipping">0đ</strong></div><div class="total"><span>Tổng cộng</span><strong id="total">0đ</strong></div>
+<button class="primary full" id="checkout">Liên hệ đặt món →</button></div>
+<div id="orderContact" hidden><h3>Đặt món qua điện thoại</h3><p class="muted">Gọi tiệm và đọc danh sách món trong giỏ hàng để xác nhận đơn.</p><a class="primary full" href="tel:0376137706">Gọi 0376 137 706</a><button class="back" id="backCart">← Quay lại giỏ hàng</button></div>
+</aside>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
+
