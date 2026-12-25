@@ -1,5 +1,5 @@
 const items = [
- {id:1,name:"Phở bò đặc biệt",cat:"Món nước",price:69000,img:"noodle",desc:"Nước dùng hầm chậm, thịt bò và rau thơm.",rating:"4.9",tag:"Bán chạy"},
+ {id:1,name:"Bún nước tương thập cẩm extra",cat:"Món Chính",price:69000,img:"noodle",desc:"Bún, đậu chiên, trứng luộc, thịt luộc, chà giò và rau thơm kèm thêm hộp nước tương.",rating:"4.9",tag:"Bán chạy"},
  {id:2,name:"Burger bò phô mai",cat:"Món chính",price:79000,img:"burger",desc:"Bò nướng mọng nước, phô mai và rau tươi.",rating:"4.8",tag:"Bán chạy"},
  {id:3,name:"Pizza Margherita",cat:"Món chính",price:129000,img:"pizza",desc:"Sốt cà chua, mozzarella và lá húng quế.",rating:"4.9",tag:"Món mới"},
  {id:4,name:"Salad rau củ tươi",cat:"Ăn nhẹ",price:49000,img:"salad",desc:"Rau củ giòn mát cùng sốt chanh dịu nhẹ.",rating:"4.7"},
