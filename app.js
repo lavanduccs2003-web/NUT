@@ -20,14 +20,14 @@ function renderFilters(){
 }
 function renderProducts(){
  const list=items.filter(x=>(category==="Tất cả"||x.cat===category)&&norm(x.name+" "+x.desc).includes(norm(query)));
- $("products").innerHTML=list.map(x=>'<article class="card"><div class="card-image"><img src="images/'+x.img+'.jpg" alt="'+x.name+'" loading="lazy">'+(x.tag?'<span class="badge">'+x.tag+'</span>':'')+'</div><div class="card-body"><div class="rating">'+star+' '+x.rating+'</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="card-bottom"><span class="price">'+money(x.price)+'</span><button class="add" data-add="'+x.id+'" aria-label="Thêm '+x.name+'">+</button></div></div></article>').join("")||'<p class="empty">Không tìm thấy món phù hợp.</p>';
+ $("products").innerHTML=list.map(x=>'<article class="card"><div class="card-image"><img src="'+x.img+'.jpg" alt="'+x.name+'" loading="lazy">'+(x.tag?'<span class="badge">'+x.tag+'</span>':'')+'</div><div class="card-body"><div class="rating">'+star+' '+x.rating+'</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="card-bottom"><span class="price">'+money(x.price)+'</span><button class="add" data-add="'+x.id+'" aria-label="Thêm '+x.name+'">+</button></div></div></article>').join("")||'<p class="empty">Không tìm thấy món phù hợp.</p>';
 }
 function lines(){return items.filter(x=>Number.isInteger(cart[x.id])&&cart[x.id]>0).map(x=>({...x,qty:cart[x.id]}))}
 function totals(){const sub=lines().reduce((s,x)=>s+x.price*x.qty,0);const ship=0;return {sub,ship,total:sub+ship}}
 function renderCart(){
  const list=lines(),t=totals();
  $("cartCount").textContent=list.reduce((s,x)=>s+x.qty,0);
- $("cartItems").innerHTML=list.map(x=>'<div class="cart-item"><img src="images/'+x.img+'.jpg" alt=""><div class="details"><strong>'+x.name+'</strong><small>'+money(x.price*x.qty)+'</small></div><div class="qty"><button data-change="'+x.id+'" data-delta="-1" aria-label="Giảm">−</button>'+x.qty+'<button data-change="'+x.id+'" data-delta="1" aria-label="Tăng">+</button></div></div>').join("")||'<p class="muted">Giỏ hàng đang trống. Hãy chọn món bạn thích nhé.</p>';
+ $("cartItems").innerHTML=list.map(x=>'<div class="cart-item"><img src="'+x.img+'.jpg" alt=""><div class="details"><strong>'+x.name+'</strong><small>'+money(x.price*x.qty)+'</small></div><div class="qty"><button data-change="'+x.id+'" data-delta="-1" aria-label="Giảm">−</button>'+x.qty+'<button data-change="'+x.id+'" data-delta="1" aria-label="Tăng">+</button></div></div>').join("")||'<p class="muted">Giỏ hàng đang trống. Hãy chọn món bạn thích nhé.</p>';
  $("subtotal").textContent=money(t.sub);$("shipping").textContent="Hỏi tiệm";$("total").textContent=money(t.total);$("checkout").disabled=!list.length;save();
 }
 let timer;
@@ -44,3 +44,4 @@ $("searchToggle").onclick=()=>{const el=$("searchInput");el.hidden=!el.hidden;if
 $("searchInput").oninput=e=>{query=e.target.value;renderProducts()};
 $("checkout").onclick=()=>mode(true);$("backCart").onclick=()=>mode(false);
 renderFilters();renderProducts();renderCart();
+
