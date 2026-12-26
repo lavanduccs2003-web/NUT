@@ -3,58 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nut - Tiệm Bún Nước Tương — Đồ ăn ngon mỗi ngày</title>
+<meta name="theme-color" content="#789575">
+<title>Nut · Tiệm Bún Nước Tương</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
-<symbol id="bowl" viewBox="0 0 24 24"><path d="M3 12h18c-1 5-4 8-9 8s-8-3-9-8ZM7 22h10M8 9c-3-3 3-4 0-7m5 7c-3-3 3-4 0-7m5 7c-3-3 3-4 0-7"/></symbol>
-<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-<symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8Zm4 1V6a4 4 0 0 1 8 0v3"/></symbol>
-<symbol id="truck" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
-<symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C8 3 3 7 5 15c2 6 14 6 15-12ZM3 21 15 9"/></symbol>
-<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
-<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></symbol>
-</svg>
-<div class="announcement"><span>✦</span> Liên hệ đặt món 0376 137 706 <span>✦</span></div>
 <header class="header">
-<div class="nav wrap">
-<a class="brand" href="#"><span class="brand-icon"><svg><use href="#bowl"/></svg></span><span class="brand-name">Nut<span class="brand-dot">.</span><small>Tiệm Bún Nước Tương</small></span></a>
-<nav><a class="active" href="#home">Trang chủ</a><a href="#menu">Thực đơn</a><a href="#about">Về chúng tôi</a></nav>
-<div class="actions"><button class="icon-btn" id="searchToggle" aria-label="Tìm kiếm"><svg><use href="#search"/></svg></button><button class="cart-btn" id="cartOpen"><svg><use href="#bag"/></svg><span>Giỏ hàng</span><b id="cartCount">0</b></button></div>
-</div>
+ <div class="shell header-inner">
+  <a href="#top" class="brand" aria-label="Nut, về đầu trang"><img src="logo.png" alt="Nut – Bún Nước Tương"></a>
+  <nav aria-label="Điều hướng chính"><a href="#menu">Thực đơn</a><a href="#shop">Thông tin tiệm</a><a href="#order">Đặt giao hàng</a></nav>
+  <button class="cart-button" id="openCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm3 1V6a4 4 0 0 1 8 0v3"/></svg><span>Món đã chọn</span><b id="cartCount">0</b></button>
+ </div>
 </header>
-<main id="home" class="wrap">
-<section class="hero">
-<div class="hero-photo"></div>
-<div class="hero-content"><div class="eyebrow light"><i></i> NUT • TIỆM BÚN NƯỚC TƯƠNG</div>
-<h1>Bún nước tương<br>từ tiệm Nut.</h1>
-<p>Thưởng thức món bún nước tương tại tiệm Nut. Xem thực đơn và đặt món ngay tại đây.</p>
-<a class="primary" href="#menu">Khám phá thực đơn <span>↗</span></a>
-</div>
-<div class="photo-label"><span>✦</span> Tươi ngon mỗi ngày</div>
-</section>
-<section class="benefits" id="about">
-<div><span class="benefit-icon"><svg><use href="#leaf"/></svg></span><p><strong>Nguyên liệu tươi</strong><small>Chọn lọc mỗi ngày</small></p></div>
-<div><span class="benefit-icon"><svg><use href="#clock"/></svg></span><p><strong>Chế biến tận tâm</strong><small>Liên hệ trực tiếp với tiệm</small></p></div>
-<div><span class="benefit-icon"><svg><use href="#truck"/></svg></span><p><strong>Hỗ trợ đặt món</strong><small>Gọi để hỏi phí giao hàng</small></p></div>
-</section>
-<section class="menu" id="menu">
-<div class="section-heading"><div><div class="eyebrow"><i></i> THỰC ĐƠN</div><h2>Món ngon hôm nay<span>.</span></h2></div><p>Chọn món bạn yêu thích từ thực đơn Nut - Tiệm Bún Nước Tương.</p></div>
-<div class="filter-row"><div class="filters" id="filters"></div><input id="searchInput" type="search" placeholder="Tìm món ăn…" aria-label="Tìm món ăn" hidden></div>
-<div id="products" class="products"></div>
-</section>
+<main id="top">
+ <section class="cover shell" aria-label="Giới thiệu tiệm">
+  <div class="cover-copy">
+   <div class="overline"><i></i> TIỆM BÚN NƯỚC TƯƠNG</div>
+   <h1>Thực đơn <em>Nut</em></h1>
+   <p>Chọn một phần bún, thêm topping yêu thích và khám phá trọn thực đơn của tiệm.</p>
+   <a href="#menu" class="cover-link">Xem thực đơn <span>↓</span></a>
+  </div>
+  <div class="cover-photo"><img src="dish-2.webp" alt="Bún nước tương Full Topping Extra"><span class="photo-caption">Full Topping Extra</span></div>
+  <svg class="botanical" viewBox="0 0 180 230" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 226C90 161 95 76 151 5M67 172C21 158 18 127 17 106c34 5 57 27 50 66ZM87 131c43 2 70-20 83-47-42 0-68 16-83 47ZM102 88C68 68 65 37 70 17c30 12 44 40 32 71ZM124 53c30 0 44-22 51-45-24 4-42 19-51 45Z"/></g></svg>
+ </section>
+ <section class="menu-section shell" id="menu">
+  <div class="menu-heading"><div><div class="eyebrow">THỰC ĐƠN CỦA TIỆM</div><h2>Thực đơn <em>Nut</em></h2></div><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Tìm món trong menu" aria-label="Tìm món trong menu"></label></div>
+  <div class="menu-toolbar">
+   <div id="tabs" class="category-tabs" aria-label="Danh mục thực đơn"></div>
+   <label class="sort-label">Sắp xếp
+    <select id="sort"><option value="default">Mặc định</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select>
+   </label>
+  </div>
+  <div class="results" id="results" aria-live="polite"></div>
+  <div class="food-grid" id="products"></div>
+  <div class="more-wrap"><button class="more" id="more">Xem thêm món ↓</button></div>
+  <p class="menu-note">Giá tham khảo từ BeFood và ShopeeFood. Giá thực tế có thể thay đổi trên ứng dụng.</p>
+ </section>
+ <section class="order-section shell" id="order">
+  <div class="order-intro"><div class="eyebrow">ĐẶT GIAO HÀNG</div><h2>Chọn ứng dụng</h2><p>Mở trang của tiệm để chọn món và xác nhận đơn trên ứng dụng bạn dùng.</p></div>
+  <div class="platforms">
+   <a class="platform grab" href="https://app.grab.com/s/NoVDxLJVduwaj" target="_blank" rel="noopener"><b>Grab</b><span>↗</span></a>
+   <a class="platform be" href="https://begroup.onelink.me/ZOqn/r01ongab" target="_blank" rel="noopener"><b>BeFood</b><span>↗</span></a>
+   <a class="platform shopee" href="https://shopeefood.vn/u/L6fYLvi" target="_blank" rel="noopener"><b>ShopeeFood</b><span>↗</span></a>
+  </div>
+ </section>
+ <section class="shop-section shell" id="shop">
+  <div class="shop-title"><img src="logo.png" alt="Nut"><div><div class="eyebrow">LIÊN HỆ</div><h2>Ghé tiệm Nut</h2></div></div>
+  <div class="shop-grid">
+   <div><span class="info-label">Giờ mở cửa</span><strong>07:00 – 22:00</strong><small>Giờ tham khảo từ ShopeeFood</small><span id="status" class="status"></span></div>
+   <div><span class="info-label">Địa chỉ</span><strong>248/4B Quốc Lộ 1A, Trung Mỹ Tây, Hồ Chí Minh</strong><a href="https://maps.app.goo.gl/XynnBgbpApQ22EJR6" target="_blank" rel="noopener">Mở Google Maps ↗</a></div>
+   <div><span class="info-label">Điện thoại</span><strong>0376 137 706</strong><a href="tel:0376137706">Gọi nhanh cho tiệm →</a></div>
+  </div>
+ </section>
 </main>
-<footer><div class="wrap contact"><strong>Nut - Tiệm Bún Nước Tương</strong><a href="tel:0376137706">Điện thoại: 0376 137 706</a><p>248/4B Quốc Lộ 1A, Trung Mỹ Tây, Hồ Chí Minh</p></div></footer>
-<div class="overlay" id="overlay" hidden></div>
-<aside class="drawer" id="drawer" aria-label="Giỏ hàng" aria-hidden="true">
-<div class="drawer-head"><h2>Giỏ hàng</h2><button class="icon-btn" id="cartClose" aria-label="Đóng">✕</button></div>
-<div id="cartItems"></div>
-<div class="cart-summary"><div><span>Tạm tính</span><strong id="subtotal">0đ</strong></div><div><span>Phí giao hàng</span><strong id="shipping">0đ</strong></div><div class="total"><span>Tổng cộng</span><strong id="total">0đ</strong></div>
-<button class="primary full" id="checkout">Liên hệ đặt món →</button></div>
-<div id="orderContact" hidden><h3>Đặt món qua điện thoại</h3><p class="muted">Gọi tiệm và đọc danh sách món trong giỏ hàng để xác nhận đơn.</p><a class="primary full" href="tel:0376137706">Gọi 0376 137 706</a><button class="back" id="backCart">← Quay lại giỏ hàng</button></div>
-</aside>
+<footer><div class="shell">Nut · Tiệm Bún Nước Tương</div></footer>
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+ <div class="dialog-head"><div><div class="eyebrow">DANH SÁCH CỦA BẠN</div><h2 id="cartTitle">Món đã chọn</h2></div><button id="closeCart" class="close" aria-label="Đóng">×</button></div>
+ <div id="cartItems"></div>
+ <div class="total"><span>Tiền món</span><strong id="total">0đ</strong></div>
+ <button id="copyCart" class="dialog-action">Sao chép danh sách</button>
+ <a href="#order" id="goOrder" class="dialog-action secondary">Chọn ứng dụng giao hàng ↓</a>
+ <p class="dialog-note">Bạn cần chọn lại món trên ứng dụng để xác nhận đơn và phí giao hàng.</p>
+</dialog>
 <div id="toast" role="status"></div>
-<script src="app.js"></script>
-</body></html>
-
+<script src="app.js" defer></script>
+</body>
+</html>
