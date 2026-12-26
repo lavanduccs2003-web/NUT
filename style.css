@@ -15,3 +15,9 @@ dialog{border:1px solid #a9b797;border-radius:18px;background:var(--paper);color
  .cover{min-height:230px;grid-template-columns:1fr 36%}.cover h1{font-size:43px;letter-spacing:-2px}.cover-copy{padding:20px 0 20px 22px}.cover p{font-size:14px}.cover-photo{width:90%;margin:12px 12px 12px 0}
  .menu-toolbar{flex-wrap:wrap}.category-tabs{gap:5px}.tab{font-size:13px;padding:7px 11px}.sort-label{font-size:12px}.sort-label select{font-size:12px;padding:5px 7px}
 }
+
+/* Logo bìa */
+.cover-copy{min-width:0}
+.cover-logo{display:grid;place-items:center;justify-self:center;min-width:0;width:min(84%,350px);aspect-ratio:1.6;margin:22px 0;padding:16px;background:#e5e8ce;border:1px solid #d0d8b7;border-radius:20px;box-shadow:0 8px 20px #26392c25;overflow:hidden;transform:none}
+.cover-logo img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+@media(max-width:600px){.cover:has(.cover-logo){grid-template-columns:1fr}.cover-logo{width:min(65%,240px);margin:0 0 18px;padding:12px;border-radius:14px}.cover:has(.cover-logo) .cover-copy{padding:18px 18px 12px}}
