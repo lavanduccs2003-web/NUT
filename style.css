@@ -11,3 +11,12 @@ dialog{width:min(460px,calc(100% - 24px));max-height:88vh;overflow:auto;border:1
 @media(max-width:900px){.wrap{width:calc(100% - 36px)}.header nav{gap:13px}.hero{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.delivery{align-items:start;flex-direction:column}}
 @media(max-width:680px){.wrap{width:calc(100% - 24px)}.topline{font-size:10px}.topline .wrap{gap:4px}.header-inner{min-height:60px}.brand{width:88px;height:48px}.header nav{display:none}.cart-button{font-size:12px;padding:7px 10px}.hero{margin-top:12px;grid-template-columns:1fr;border-radius:15px}.hero-art{grid-row:1;aspect-ratio:16/9}.hero-copy{padding:19px}.hero h1{font-size:37px;margin:8px 0}.hero p{font-size:13px;margin-bottom:13px}.menu{margin-top:25px}.section-head{align-items:start;flex-direction:column;gap:10px}.search,.search input{width:100%}.toolbar{gap:8px}.tab{font-size:12px;padding:6px 10px}.card-body{padding:10px}.card h3{font-size:16px;letter-spacing:-.03em}.card p{font-size:12px}.card-foot{flex-wrap:wrap}.price{font-size:16px}.add{font-size:11px;padding:6px 9px}.about-inner{align-items:start;flex-direction:column}.contact-grid{grid-template-columns:1fr;gap:10px}.contact-grid div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.delivery,.contact{padding:16px}.platform{font-size:12px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.photo-button{display:block;border:0;padding:0;text-align:left;background:none;width:100%;color:inherit}
+.story{max-width:850px}.story p{margin:12px 0;line-height:1.8}.story .outline{margin-top:8px}
+#customDialog{width:min(500px,calc(100% - 24px))}#customForm{margin-top:12px}.custom-name{font-weight:700;color:var(--forest);margin-bottom:10px}
+#customForm fieldset{border:0;border-top:1px solid var(--line);padding:10px 0;margin:0 0 8px;min-width:0}
+#customForm legend{font-weight:700;color:var(--forest);padding-right:9px;font-size:15px}
+#customForm .option{display:flex;align-items:center;gap:8px;margin:5px 0;font-weight:400;font-size:13px}
+#customForm .option span{flex:1}#customForm .option b{font-size:12px;color:var(--forest)}
+#customForm input[type=checkbox],#customForm input[type=radio]{accent-color:var(--forest);margin:0;width:16px;height:16px}
+#customForm .choice{display:flex;gap:7px;flex-wrap:wrap}#customForm .choice label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);padding:5px 8px;border-radius:18px;margin:0;font-weight:400}
