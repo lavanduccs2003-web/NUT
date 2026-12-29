@@ -20,3 +20,7 @@ dialog{width:min(460px,calc(100% - 24px));max-height:88vh;overflow:auto;border:1
 #customForm .option span{flex:1}#customForm .option b{font-size:12px;color:var(--forest)}
 #customForm input[type=checkbox],#customForm input[type=radio]{accent-color:var(--forest);margin:0;width:16px;height:16px}
 #customForm .choice{display:flex;gap:7px;flex-wrap:wrap}#customForm .choice label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);padding:5px 8px;border-radius:18px;margin:0;font-weight:400}
+.member-actions,.member-input{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.member-actions{margin:15px 0}.member-actions .primary{background:var(--forest);color:var(--paper)}.member-actions form label{margin:0 0 4px}.member-input input,#cardEntry input{border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);width:130px}
+.member-card{margin-top:12px;background:var(--forest);color:var(--paper);border-radius:12px;padding:16px;font-weight:700;max-width:340px}
+#cardEntry{padding:10px 0 15px;border-bottom:1px solid var(--line);margin-bottom:12px}#cardEntry label,#cardEntry a{display:block;font-size:13px}#cardEntry a{color:var(--forest);text-decoration:underline;margin-top:5px}
+.qr-image svg{width:min(240px,100%);height:auto;display:block;margin:10px 0}#qrLink{color:var(--forest);text-decoration:underline}#ownerApp>.contact{margin-bottom:12px}

@@ -3,13 +3,13 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#f7f3e9"><title>Nut · Tiệm Bún Nước Tương</title>
- <link rel="stylesheet" href="style.css?v=nut-options-1">
+ <link rel="stylesheet" href="style.css?v=nut-member-2">
 </head>
 <body>
  <div class="topline"><div class="wrap"><span>Tiệm Bún Nước Tương · Trung Mỹ Tây</span><a href="tel:0376137706">Gọi tiệm 0376 137 706</a></div></div>
  <header class="header"><div class="wrap header-inner">
   <a href="#home" class="brand"><img src="logo-original.png" alt="Nut – Bún Nước Tương"></a>
-  <nav aria-label="Điều hướng"><a href="#menu">Thực đơn</a><a href="#about">Về Nut</a><a href="#delivery">Giao hàng</a><a href="#contact">Liên hệ</a></nav>
+  <nav aria-label="Điều hướng"><a href="#menu">Thực đơn</a><a href="#about">Về Nut</a><a href="#member">Thành viên</a><a href="#delivery">Giao hàng</a><a href="#contact">Liên hệ</a></nav>
   <button id="cartOpen" class="cart-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 1V6a4 4 0 0 1 8 0v3"/></svg><span>Giỏ món</span><b id="cartCount">0</b></button>
  </div></header>
  <main id="home">
@@ -22,6 +22,7 @@
    <div class="hero-art"><img src="banner.png" alt="Banner Nut – Bún Nước Tương"></div>
   </section>
   <section class="menu wrap" id="menu">
+   <p id="tableNotice" class="muted" hidden></p>
    <div class="section-head"><div><div class="eyebrow">THỰC ĐƠN</div><h2>Chọn món tại Nut</h2></div>
     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Tìm món ăn…" aria-label="Tìm món ăn"></label>
    </div>
@@ -34,6 +35,12 @@
    <p>Nut bắt đầu từ mong muốn giản dị là mang một tô bún nước tương ngon miệng đến gần hơn với mọi người. Sợi bún mềm, đậu hũ chiên, rau tươi và vị nước tương đậm đà là những điều tiệm muốn gìn giữ trong từng phần ăn.</p>
    <p>Trên hành trình xây dựng tiệm tại Trung Mỹ Tây, Nut hướng đến những bữa ăn gần gũi, chỉn chu và dễ chọn theo sở thích. Bạn thích thêm trứng, chả giò hay một chút nước tương riêng? Nut mong mỗi phần bún đều mang dấu ấn của người thưởng thức.</p>
    <a href="#contact" class="outline">Thông tin tiệm →</a></div></section>
+  <section id="member" class="contact wrap"><div class="eyebrow">THÀNH VIÊN NUT</div><h2>Thẻ thành viên</h2>
+   <p class="muted">Tạo thẻ 6 số và nhập số thẻ khi đặt món. Điểm được cộng khi tiệm xác nhận đơn hoàn tất.</p>
+   <div class="member-actions"><button class="primary" id="createCard">Tạo thẻ 6 số</button>
+    <form id="lookupCard"><label for="lookupNumber">Tra cứu số thẻ</label><div class="member-input"><input id="lookupNumber" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Nhập 6 số" required><button class="outline">Tra cứu</button></div></form></div>
+   <p id="memberMessage" role="status" class="muted"></p><div id="memberCard" class="member-card" hidden></div>
+  </section>
   <section id="delivery" class="delivery wrap"><div><div class="eyebrow">GIAO HÀNG</div><h2>Đặt qua ứng dụng</h2><p class="muted">Chọn nền tảng để xem phí và xác nhận đơn trên ứng dụng.</p></div>
    <div class="platforms"><a class="platform grab" href="https://app.grab.com/s/NoVDxLJVduwaj" target="_blank" rel="noopener">Grab ↗</a><a class="platform be" href="https://begroup.onelink.me/ZOqn/r01ongab" target="_blank" rel="noopener">BeFood ↗</a><a class="platform shopee" href="https://shopeefood.vn/u/L6fYLvi" target="_blank" rel="noopener">ShopeeFood ↗</a></div>
   </section>
@@ -53,11 +60,15 @@
  </dialog>
  <dialog id="cartDialog"><div class="dialog-head"><h2>Giỏ món</h2><button class="close" id="cartClose" aria-label="Đóng">×</button></div>
   <div id="cartItems"></div><div class="total"><span>Tiền món</span><strong id="total">0đ</strong></div>
-  <form id="orderForm" hidden><label>Tên người nhận<input name="name" required maxlength="100" autocomplete="name"></label><label>Số điện thoại<input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label><label>Địa chỉ giao hàng<input name="address" required maxlength="250" autocomplete="street-address"></label><label>Ghi chú<textarea name="note" maxlength="300" rows="2"></textarea></label><button class="primary" type="submit">Gửi đơn đến tiệm</button></form>
+  <div id="cardEntry" hidden><label for="orderCard">Số thẻ thành viên (không bắt buộc)</label><input id="orderCard" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Nhập 6 số"><a href="#member" id="createFromCart">Chưa có thẻ? Tạo thẻ →</a></div>
+  <form id="orderForm" hidden><label>Hình thức nhận<select name="fulfillment" id="fulfillment"><option value="delivery">Giao hàng</option><option value="pickup">Đặt trước, đến lấy</option><option value="table">Dùng tại bàn</option></select></label>
+   <label id="timeField" hidden>Giờ muốn nhận<input name="pickupTime" type="datetime-local" id="pickupTime"></label>
+   <label id="tableField" hidden>Số bàn<input name="table" id="tableNumber" maxlength="12" placeholder="Ví dụ: 1"></label>
+   <label>Tên người nhận<input name="name" required maxlength="100" autocomplete="name"></label><label>Số điện thoại<input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label><label id="addressField">Địa chỉ giao hàng<input name="address" id="addressInput" required maxlength="250" autocomplete="street-address"></label><label>Ghi chú<textarea name="note" maxlength="300" rows="2"></textarea></label><button class="primary" type="submit">Gửi đơn đến tiệm</button></form>
   <div id="staticOrder" hidden><p class="muted">Web này đang ở chế độ xem thực đơn. Bạn có thể sao chép danh sách rồi đặt trên ứng dụng giao hàng.</p><button class="outline" id="copyCart">Sao chép danh sách</button><a class="primary" href="#delivery" id="goDelivery">Chọn ứng dụng giao hàng ↓</a></div>
   <p id="orderMessage" role="status"></p>
  </dialog>
  <div id="toast" role="status"></div>
- <script src="runtime.js"></script><script src="app.js?v=nut-options-1" defer></script>
+ <script src="runtime.js"></script><script src="app.js?v=nut-member-2" defer></script>
 </body>
 </html>

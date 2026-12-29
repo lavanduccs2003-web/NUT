@@ -27,11 +27,11 @@ function renderCart(){
  const list=lines(),count=list.reduce((n,x)=>n+x.qty,0),total=list.reduce((n,x)=>n+x.unit*x.qty,0);
  $("cartCount").textContent=count;$("total").textContent=money(total);
  $("cartItems").innerHTML=list.map((x,i)=>'<div class="cart-row"><div><strong>'+esc(x.name)+'</strong><br><small>'+esc(description(x))+'</small><br><small>'+money(x.unit*x.qty)+'</small></div><div class="qty"><button data-line="'+i+'" data-delta="-1" aria-label="Giảm">−</button>'+x.qty+'<button data-line="'+i+'" data-delta="1" aria-label="Tăng">+</button></div></div>').join("")||'<p class="muted">Giỏ món đang trống.</p>';
- $("orderForm").hidden=!local||!count;$("staticOrder").hidden=local||!count;
+ $("orderForm").hidden=!local||!count;$("staticOrder").hidden=local||!count;$("cardEntry").hidden=!count;
  try{localStorage.setItem("nut-cart-v2",JSON.stringify(cart))}catch{}
 }
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
-function orderText(){return lines().map(x=>x.qty+" × "+x.name+" — "+money(x.qty*x.unit)+"\n"+description(x)).join("\n")+"\nTiền món: "+money(lines().reduce((n,x)=>n+x.unit*x.qty,0))}
+function orderText(){return lines().map(x=>x.qty+" × "+x.name+" — "+money(x.qty*x.unit)+"\n"+description(x)).join("\n")+"\nTiền món: "+money(lines().reduce((n,x)=>n+x.unit*x.qty,0))+($("orderCard").value?"\nSố thẻ thử: "+$("orderCard").value:"")}
 function openCustom(id){
  selected=item(id);if(!selected)return;quantity=1;
  $("customName").textContent=selected.name+" · "+money(selected.price);
@@ -65,11 +65,43 @@ $("products").onclick=e=>{const b=e.target.closest("[data-add]");if(b)openCustom
 $("cartItems").onclick=e=>{const b=e.target.closest("[data-line]");if(!b)return;const i=Number(b.dataset.line);if(!cart[i])return;cart[i].qty=Math.min(99,cart[i].qty+Number(b.dataset.delta));if(cart[i].qty<=0)cart.splice(i,1);renderCart()};
 $("cartOpen").onclick=()=>{$("orderMessage").textContent="";$("cartDialog").showModal()};$("cartClose").onclick=()=>$("cartDialog").close();
 $("goDelivery").onclick=()=>$("cartDialog").close();
+$("createFromCart").onclick=()=>$("cartDialog").close();
+const tableFromLink=new URLSearchParams(location.search).get("ban")?.replace(/[^a-zA-Z0-9-]/g,"").slice(0,12)||"";
+function fulfillment(){
+ const mode=$("fulfillment").value,pick=mode==="pickup",table=mode==="table",delivery=mode==="delivery";
+ $("timeField").hidden=!pick;$("pickupTime").disabled=!pick;$("pickupTime").required=pick;
+ $("tableField").hidden=!table;$("tableNumber").disabled=!table;$("tableNumber").required=table;
+ $("addressField").hidden=!delivery;$("addressInput").disabled=!delivery;$("addressInput").required=delivery;
+}
+if(tableFromLink){$("fulfillment").value="table";$("tableNumber").value=tableFromLink;$("tableNotice").hidden=false;$("tableNotice").textContent="Bạn đang xem thực đơn cho bàn "+tableFromLink+"."}
+$("fulfillment").onchange=fulfillment;fulfillment();
+$("orderCard").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);e.target.setCustomValidity("")};
+$("lookupNumber").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,6)};
+function showMember(m){
+ $("memberCard").hidden=false;$("memberCard").textContent="Thẻ Nut · "+m.number+" · "+m.points+" điểm";
+ $("orderCard").value=m.number;$("orderCard").setCustomValidity("");
+}
+function demoCards(){try{return JSON.parse(localStorage.getItem("nut-demo-cards")||"[]")}catch{return []}}
+if(!local)$("memberMessage").textContent="Bản web hiện chỉ lưu thẻ thử trên trình duyệt này. Điểm và thẻ chưa đồng bộ với tiệm.";
+$("createCard").onclick=async()=>{
+ try{
+  let m;
+  if(local){const r=await fetch("api/members",{method:"POST"});if(!r.ok)throw Error();m=await r.json()}
+  else{const cards=demoCards();if(cards.length>=900000)throw Error();let number;do{number=String(100000+Math.floor(Math.random()*900000))}while(cards.some(x=>x.number===number));m={number,points:0};cards.push(m);localStorage.setItem("nut-demo-cards",JSON.stringify(cards))}
+  showMember(m);$("memberMessage").textContent=local?"Đã tạo thẻ. Hãy lưu số thẻ để dùng khi đặt món.":"Đã tạo thẻ thử trên trình duyệt này.";
+ }catch{$("memberMessage").textContent="Chưa tạo được thẻ. Vui lòng thử lại."}
+};
+$("lookupCard").onsubmit=async e=>{
+ e.preventDefault();const number=$("lookupNumber").value;
+ try{let m;if(local){const r=await fetch("api/members/"+number);if(r.ok)m=await r.json()}else m=demoCards().find(x=>x.number===number);
+  if(!m)throw Error();showMember(m);$("memberMessage").textContent=local?"Đã tìm thấy thẻ.":"Đã tìm thấy thẻ thử trên trình duyệt này.";
+ }catch{$("memberCard").hidden=true;$("memberMessage").textContent="Không tìm thấy số thẻ."}
+};
 $("copyCart").onclick=async()=>{try{await navigator.clipboard.writeText(orderText());toast("Đã sao chép danh sách")}catch{window.prompt("Sao chép danh sách món",orderText())}};
 $("orderForm").onsubmit=async e=>{
- e.preventDefault();if(!local||!lines().length)return;const form=e.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;
- try{const details=Object.fromEntries(new FormData(form));details.items=cart;
- const r=await fetch("api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(details)});if(!r.ok)throw Error();const data=await r.json();cart=[];renderCart();form.reset();$("orderMessage").textContent="Đã gửi đơn #"+data.id+" đến tiệm.";
+ e.preventDefault();if(!local||!lines().length)return;const number=$("orderCard").value.trim();if(number&&!/^\d{6}$/.test(number)){$("orderCard").setCustomValidity("Vui lòng nhập đúng 6 số.");$("orderCard").reportValidity();return}const form=e.currentTarget,button=form.querySelector('button[type="submit"]');button.disabled=true;
+ try{const details=Object.fromEntries(new FormData(form));details.items=cart;details.memberNumber=number;
+ const r=await fetch("api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(details)});if(!r.ok)throw Error();const data=await r.json();cart=[];renderCart();form.reset();$("orderCard").value="";$("orderMessage").textContent="Đã gửi đơn #"+data.id+" đến tiệm.";
  }catch{$("orderMessage").textContent="Chưa gửi được đơn. Vui lòng thử lại hoặc gọi tiệm."}finally{button.disabled=false}
 };
 function hours(){const h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",hourCycle:"h23"}).format(new Date()));$("status").textContent=h>=7&&h<22?"Trong giờ mở cửa":"Ngoài giờ mở cửa"}
