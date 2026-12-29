@@ -1,0 +1,8 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nut · Quản lý tiệm</title><link rel="stylesheet" href="style.css?v=nut-2026-2"></head>
+<body><header class="header"><div class="wrap header-inner"><a class="brand" href="index.html"><img src="logo-original.png" alt="Nut"></a><a class="outline" href="index.html">← Cửa hàng</a></div></header>
+<main class="wrap menu"><div class="eyebrow">ỨNG DỤNG CHỦ TIỆM</div><h2>Quản lý đơn hàng</h2>
+<p class="muted" id="ownerMessage">Trang quản lý của bản chạy trên máy tính.</p>
+<div id="ownerApp" hidden><div class="toolbar" style="margin-top:16px"><label class="sort">Trạng thái <select id="filter"><option>Tất cả</option><option>Mới</option><option>Đang chuẩn bị</option><option>Đang giao</option><option>Hoàn tất</option><option>Đã hủy</option></select></label><button id="refresh" class="outline">Tải lại</button></div>
+<div id="orders"></div><section class="contact"><div class="eyebrow">THỰC ĐƠN</div><h2>Thêm món</h2>
+<form id="newMenu"><label>Tên món<input name="name" required maxlength="120"></label><label>Giá (đồng)<input name="price" type="number" min="0" required></label><label>Danh mục<select name="cat"><option>Bún</option><option>Combo</option><option>Topping</option><option>Đồ uống</option></select></label><label>Mô tả<textarea name="desc" maxlength="300"></textarea></label><button class="primary">Lưu món</button></form></section></div></main>
+<script src="runtime.js"></script><script src="owner.js" defer></script></body></html>
